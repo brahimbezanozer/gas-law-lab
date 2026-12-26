@@ -42,10 +42,11 @@ const units = {p: 'atm', v: 'L', n: 'mol', t: 'K'};
 const names = {p: 'Pressure', v: 'Volume', n: 'Amount', t: 'Temperature'};
 const formulas = {p: 'P = nRT / V', v: 'V = nRT / P', n: 'n = PV / RT', t: 'T = PV / nR'};
 function syncUnknown() {
-ids.forEach(id => { inputs[id].disabled = id === unknown.value; });
+inputs[unknown.value].value = ''; ids.forEach(id => { inputs[id].disabled = id === unknown.value; inputs[id].placeholder = id === unknown.value ? 'Unknown' : ''; });
 result.textContent = 'Enter the three known values and select Calculate.';
 }
 unknown.addEventListener('change', syncUnknown);
+    ids.forEach(id => inputs[id].addEventListener('input', () => { result.textContent = 'Values changed. Select Calculate.'; }));
 document.getElementById('calculator').addEventListener('submit', event => {
 event.preventDefault();
 const target = unknown.value;
